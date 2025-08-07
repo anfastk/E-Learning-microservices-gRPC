@@ -8,7 +8,7 @@ import (
 
 	"github.com/anfastk/E-Learning-microservices-gRPC/payment-service/db"
 	"github.com/anfastk/E-Learning-microservices-gRPC/payment-service/endpoint"
-	paymentpb "github.com/anfastk/E-Learning-microservices-gRPC/payment-service/proto"
+	paymentpb "github.com/anfastk/E-Learning-microservices-gRPC/proto/payment"
 	"github.com/anfastk/E-Learning-microservices-gRPC/payment-service/service"
 	"github.com/anfastk/E-Learning-microservices-gRPC/payment-service/transport"
 	"google.golang.org/grpc"

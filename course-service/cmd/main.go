@@ -8,7 +8,7 @@ import (
 
 	"github.com/anfastk/E-Learning-microservices-gRPC/course-service/db"
 	"github.com/anfastk/E-Learning-microservices-gRPC/course-service/endpoint"
-	coursepb "github.com/anfastk/E-Learning-microservices-gRPC/course-service/proto"
+	coursepb "github.com/anfastk/E-Learning-microservices-gRPC/proto/course"
 	"github.com/anfastk/E-Learning-microservices-gRPC/course-service/service"
 	"github.com/anfastk/E-Learning-microservices-gRPC/course-service/transport"
 

@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/anfastk/E-Learning-microservices-gRPC/payment-service/endpoint"
-	paymentpb "github.com/anfastk/E-Learning-microservices-gRPC/payment-service/proto"
+	paymentpb "github.com/anfastk/E-Learning-microservices-gRPC/proto/payment"
 	grpctransport "github.com/go-kit/kit/transport/grpc"
 	"google.golang.org/grpc"
 )

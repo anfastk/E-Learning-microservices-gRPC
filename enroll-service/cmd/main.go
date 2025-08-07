@@ -8,7 +8,7 @@ import (
 
 	"github.com/anfastk/E-Learning-microservices-gRPC/enroll-service/db"
 	"github.com/anfastk/E-Learning-microservices-gRPC/enroll-service/endpoint"
-	enrollpb "github.com/anfastk/E-Learning-microservices-gRPC/enroll-service/proto"
+	enrollpb "github.com/anfastk/E-Learning-microservices-gRPC/proto/enroll"
 	"github.com/anfastk/E-Learning-microservices-gRPC/enroll-service/service"
 	"github.com/anfastk/E-Learning-microservices-gRPC/enroll-service/transport"
 	"google.golang.org/grpc"

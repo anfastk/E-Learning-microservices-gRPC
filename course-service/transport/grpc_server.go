@@ -2,7 +2,7 @@ package transport
 
 import (
 	"context"
-	coursepb "github.com/anfastk/E-Learning-microservices-gRPC/course-service/proto"
+	coursepb "github.com/anfastk/E-Learning-microservices-gRPC/proto/course"
 	"github.com/anfastk/E-Learning-microservices-gRPC/course-service/endpoint"
 	"github.com/go-kit/kit/transport/grpc"
 )

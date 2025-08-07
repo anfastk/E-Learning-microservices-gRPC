@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package payment;
+
+option go_package = "github.com/anfastk/E-Learning-microservices-gRPC/proto/payment;paymentpb";
+
+service PaymentService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+  rpc VerifyPayment(VerifyPaymentRequest) returns (VerifyPaymentResponse);
+  rpc ListPayments(ListPaymentsRequest) returns (ListPaymentsResponse);
+}
+
+message CreateOrderRequest {
+  string userId = 1;
+  string courseId = 2;
+  int64 amount = 3; // in paise
+}
+
+message CreateOrderResponse {
+  string orderId = 1;
+  string message = 2;
+}
+
+message VerifyPaymentRequest {
+  string paymentId = 1;
+  string orderId = 2;
+  string signature = 3;
+}
+
+message VerifyPaymentResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message Payment {
+  string id = 1;
+  string userId = 2;
+  string courseId = 3;
+  string paymentId = 4;
+  string orderId = 5;
+  string status = 6;
+  int64 amount = 7;
+}
+
+message ListPaymentsRequest {
+  string userId = 1;
+}
+
+message ListPaymentsResponse {
+  repeated Payment payments = 1;
+}

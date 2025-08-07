@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package enroll;
+
+option go_package = "github.com/anfastk/E-Learning-microservices-gRPC/proto/enroll;enrollpb";
+
+service EnrollService {
+  rpc EnrollCourse(EnrollCourseRequest) returns (EnrollCourseResponse);
+  rpc ListEnrollments(ListEnrollmentsRequest) returns (ListEnrollmentsResponse);
+}
+
+message EnrollCourseRequest {
+  string userId = 1;
+  string courseId = 2;
+}
+
+message EnrollCourseResponse {
+  bool success = 1;
+  string message = 2;
+  string enrollmentId = 3;
+}
+
+message ListEnrollmentsRequest {
+  string userId = 1;
+}
+
+message Enrollment {
+  string id = 1;
+  string userId = 2;
+  string courseId = 3;
+}
+
+message ListEnrollmentsResponse {
+  repeated Enrollment enrollments = 1;
+}

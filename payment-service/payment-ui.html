@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course Payment</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<h2>Pay for Course</h2>
+
+<label>Course ID:</label>
+<input type="text" id="courseId" placeholder="Enter Course ID" /><br/><br/>
+<label>Amount (INR):</label>
+<input type="number" id="amount" placeholder="Enter amount" /><br/><br/>
+<button onclick="payNow()">Pay Now</button>
+
+<script>
+async function payNow() {
+  const courseId = document.getElementById('courseId').value;
+  const amount = parseInt(document.getElementById('amount').value) * 100; // in paise
+
+  // 1. Call your backend create_order API
+  const token = localStorage.getItem('jwt_token'); // Assume JWT token saved in browser storage
+  const orderResponse = await fetch('/user/create_order', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+    },
+    body: JSON.stringify({ course_id: courseId, amount: amount })
+  });
+  const orderData = await orderResponse.json();
+
+  if (!orderData.order_id) {
+    alert('Failed to create order: ' + orderData.message);
+    return;
+  }
+
+  // 2. Setup Razorpay options
+  var options = {
+    "key": "rzp_test_r7jndTmqOWlMR3", // Replace with your Razorpay key
+    "order_id": orderData.order_id,
+    "handler": async function (response){
+      // 3. Verify payment on backend
+      const verifyResponse = await fetch('/user/verify_payment', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({
+          payment_id: response.razorpay_payment_id,
+          order_id: response.razorpay_order_id,
+          signature: response.razorpay_signature
+        })
+      });
+      const verifyData = await verifyResponse.json();
+
+      if (verifyData.success) {
+        alert('Payment successful!');
+      } else {
+        alert('Payment verification failed: ' + verifyData.message);
+      }
+    },
+    "theme": {
+      "color": "#3399cc"
+    }
+  };
+  var rzp1 = new Razorpay(options);
+  rzp1.open();
+}
+</script>
+
+</body>
+</html>

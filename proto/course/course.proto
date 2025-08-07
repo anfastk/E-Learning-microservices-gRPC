@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package course;
+
+option go_package = "github.com/anfastk/E-Learning-microservices-gRPC/proto/course;coursepb";
+
+service CourseService {
+  rpc AdminLogin(AdminLoginRequest) returns (AdminLoginResponse);
+  rpc AddCourse(AddCourseRequest) returns (AddCourseResponse);
+  rpc UpdateCourse(UpdateCourseRequest) returns (UpdateCourseResponse);
+  rpc DeleteCourse(DeleteCourseRequest) returns (DeleteCourseResponse);
+  rpc ListCourses(ListCoursesRequest) returns (ListCoursesResponse);
+}
+
+message AdminLoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message AdminLoginResponse {
+  string token = 1;
+  string message = 2;
+}
+
+message AddCourseRequest {
+  string title = 1;
+  string description = 2;
+}
+
+message AddCourseResponse {
+  bool success = 1;
+  string message = 2;
+  string courseId = 3;
+}
+
+message UpdateCourseRequest {
+  string courseId = 1;
+  string title = 2;
+  string description = 3;
+}
+
+message UpdateCourseResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message DeleteCourseRequest {
+  string courseId = 1;
+}
+
+message DeleteCourseResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ListCoursesRequest {}
+
+message Course {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+}
+
+message ListCoursesResponse {
+  repeated Course courses = 1;
+}

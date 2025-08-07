@@ -29,7 +29,6 @@ func NewGRPCServer(endpoints endpoint.Endpoints) enrollpb.EnrollServiceServer {
 	}
 }
 
-// EnrollCourse
 func (s *grpcServer) EnrollCourse(ctx context.Context, req *enrollpb.EnrollCourseRequest) (*enrollpb.EnrollCourseResponse, error) {
 	_, resp, err := s.enrollCourse.ServeGRPC(ctx, req)
 	if err != nil {
@@ -48,7 +47,6 @@ func encodeEnrollCourseResponse(_ context.Context, response interface{}) (interf
 	return &enrollpb.EnrollCourseResponse{Success: resp.Success, Message: resp.Message, EnrollmentId: resp.EnrollmentID}, nil
 }
 
-// ListEnrollments
 func (s *grpcServer) ListEnrollments(ctx context.Context, req *enrollpb.ListEnrollmentsRequest) (*enrollpb.ListEnrollmentsResponse, error) {
 	_, resp, err := s.listEnrollments.ServeGRPC(ctx, req)
 	if err != nil {

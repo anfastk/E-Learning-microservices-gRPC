@@ -23,14 +23,12 @@ func main() {
 	svc := service.NewCourseService()
 	ep := endpoint.MakeEndpoints(svc)
 
-	// Start HTTP server
 	go func() {
 		fmt.Println("HTTP server listening on :8082")
 		handler := transport.NewHTTPHandler(ep)
 		log.Fatal(http.ListenAndServe(":8082", handler))
 	}()
 
-	// Start gRPC server
 	grpcServer := grpc.NewServer()
 	coursepb.RegisterCourseServiceServer(grpcServer, transport.NewGRPCServer(ep))
 

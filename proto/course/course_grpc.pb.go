@@ -19,11 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CourseService_AdminLogin_FullMethodName   = "/course.CourseService/AdminLogin"
-	CourseService_AddCourse_FullMethodName    = "/course.CourseService/AddCourse"
-	CourseService_UpdateCourse_FullMethodName = "/course.CourseService/UpdateCourse"
-	CourseService_DeleteCourse_FullMethodName = "/course.CourseService/DeleteCourse"
-	CourseService_ListCourses_FullMethodName  = "/course.CourseService/ListCourses"
+	CourseService_AdminLogin_FullMethodName  = "/course.CourseService/AdminLogin"
+	CourseService_AddCourse_FullMethodName   = "/course.CourseService/AddCourse"
+	CourseService_ListCourses_FullMethodName = "/course.CourseService/ListCourses"
 )
 
 // CourseServiceClient is the client API for CourseService service.
@@ -32,8 +30,6 @@ const (
 type CourseServiceClient interface {
 	AdminLogin(ctx context.Context, in *AdminLoginRequest, opts ...grpc.CallOption) (*AdminLoginResponse, error)
 	AddCourse(ctx context.Context, in *AddCourseRequest, opts ...grpc.CallOption) (*AddCourseResponse, error)
-	UpdateCourse(ctx context.Context, in *UpdateCourseRequest, opts ...grpc.CallOption) (*UpdateCourseResponse, error)
-	DeleteCourse(ctx context.Context, in *DeleteCourseRequest, opts ...grpc.CallOption) (*DeleteCourseResponse, error)
 	ListCourses(ctx context.Context, in *ListCoursesRequest, opts ...grpc.CallOption) (*ListCoursesResponse, error)
 }
 
@@ -65,26 +61,6 @@ func (c *courseServiceClient) AddCourse(ctx context.Context, in *AddCourseReques
 	return out, nil
 }
 
-func (c *courseServiceClient) UpdateCourse(ctx context.Context, in *UpdateCourseRequest, opts ...grpc.CallOption) (*UpdateCourseResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UpdateCourseResponse)
-	err := c.cc.Invoke(ctx, CourseService_UpdateCourse_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *courseServiceClient) DeleteCourse(ctx context.Context, in *DeleteCourseRequest, opts ...grpc.CallOption) (*DeleteCourseResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DeleteCourseResponse)
-	err := c.cc.Invoke(ctx, CourseService_DeleteCourse_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *courseServiceClient) ListCourses(ctx context.Context, in *ListCoursesRequest, opts ...grpc.CallOption) (*ListCoursesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListCoursesResponse)
@@ -101,8 +77,6 @@ func (c *courseServiceClient) ListCourses(ctx context.Context, in *ListCoursesRe
 type CourseServiceServer interface {
 	AdminLogin(context.Context, *AdminLoginRequest) (*AdminLoginResponse, error)
 	AddCourse(context.Context, *AddCourseRequest) (*AddCourseResponse, error)
-	UpdateCourse(context.Context, *UpdateCourseRequest) (*UpdateCourseResponse, error)
-	DeleteCourse(context.Context, *DeleteCourseRequest) (*DeleteCourseResponse, error)
 	ListCourses(context.Context, *ListCoursesRequest) (*ListCoursesResponse, error)
 	mustEmbedUnimplementedCourseServiceServer()
 }
@@ -119,12 +93,6 @@ func (UnimplementedCourseServiceServer) AdminLogin(context.Context, *AdminLoginR
 }
 func (UnimplementedCourseServiceServer) AddCourse(context.Context, *AddCourseRequest) (*AddCourseResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AddCourse not implemented")
-}
-func (UnimplementedCourseServiceServer) UpdateCourse(context.Context, *UpdateCourseRequest) (*UpdateCourseResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateCourse not implemented")
-}
-func (UnimplementedCourseServiceServer) DeleteCourse(context.Context, *DeleteCourseRequest) (*DeleteCourseResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteCourse not implemented")
 }
 func (UnimplementedCourseServiceServer) ListCourses(context.Context, *ListCoursesRequest) (*ListCoursesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListCourses not implemented")
@@ -186,42 +154,6 @@ func _CourseService_AddCourse_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CourseService_UpdateCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateCourseRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(CourseServiceServer).UpdateCourse(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: CourseService_UpdateCourse_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CourseServiceServer).UpdateCourse(ctx, req.(*UpdateCourseRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _CourseService_DeleteCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteCourseRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(CourseServiceServer).DeleteCourse(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: CourseService_DeleteCourse_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(CourseServiceServer).DeleteCourse(ctx, req.(*DeleteCourseRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _CourseService_ListCourses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListCoursesRequest)
 	if err := dec(in); err != nil {
@@ -254,14 +186,6 @@ var CourseService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AddCourse",
 			Handler:    _CourseService_AddCourse_Handler,
-		},
-		{
-			MethodName: "UpdateCourse",
-			Handler:    _CourseService_UpdateCourse_Handler,
-		},
-		{
-			MethodName: "DeleteCourse",
-			Handler:    _CourseService_DeleteCourse_Handler,
 		},
 		{
 			MethodName: "ListCourses",

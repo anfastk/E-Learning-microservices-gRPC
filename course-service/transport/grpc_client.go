@@ -30,24 +30,6 @@ func NewGRPCClient(conn *grpc.ClientConn) endpoint.Endpoints {
 			coursepb.AddCourseResponse{},
 		).Endpoint(),
 
-		UpdateCourseEndpoint: grpctransport.NewClient(
-			conn,
-			"course.CourseService",
-			"UpdateCourse",
-			encodeUpdateCourseRequest,
-			decodeUpdateCourseResponse,
-			coursepb.UpdateCourseResponse{},
-		).Endpoint(),
-
-		DeleteCourseEndpoint: grpctransport.NewClient(
-			conn,
-			"course.CourseService",
-			"DeleteCourse",
-			encodeDeleteCourseRequest,
-			decodeDeleteCourseResponse,
-			coursepb.DeleteCourseResponse{},
-		).Endpoint(),
-
 		ListCoursesEndpoint: grpctransport.NewClient(
 			conn,
 			"course.CourseService",
@@ -77,26 +59,6 @@ func encodeAddCourseRequest(_ context.Context, request interface{}) (interface{}
 func decodeAddCourseResponse(_ context.Context, response interface{}) (interface{}, error) {
 	resp := response.(*coursepb.AddCourseResponse)
 	return endpoint.AddCourseResponse{Success: resp.Success, Message: resp.Message, CourseId: resp.CourseId}, nil
-}
-
-func encodeUpdateCourseRequest(_ context.Context, request interface{}) (interface{}, error) {
-	req := request.(endpoint.UpdateCourseRequest)
-	return &coursepb.UpdateCourseRequest{CourseId: req.CourseId, Title: req.Title, Description: req.Description}, nil
-}
-
-func decodeUpdateCourseResponse(_ context.Context, response interface{}) (interface{}, error) {
-	resp := response.(*coursepb.UpdateCourseResponse)
-	return endpoint.UpdateCourseResponse{Success: resp.Success, Message: resp.Message}, nil
-}
-
-func encodeDeleteCourseRequest(_ context.Context, request interface{}) (interface{}, error) {
-	req := request.(endpoint.DeleteCourseRequest)
-	return &coursepb.DeleteCourseRequest{CourseId: req.CourseId}, nil
-}
-
-func decodeDeleteCourseResponse(_ context.Context, response interface{}) (interface{}, error) {
-	resp := response.(*coursepb.DeleteCourseResponse)
-	return endpoint.DeleteCourseResponse{Success: resp.Success, Message: resp.Message}, nil
 }
 
 func encodeListCoursesRequest(_ context.Context, request interface{}) (interface{}, error) {

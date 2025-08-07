@@ -36,7 +36,6 @@ func NewGRPCServer(endpoints endpoint.Endpoints) paymentpb.PaymentServiceServer 
 	}
 }
 
-// CreateOrder
 func (s *grpcServer) CreateOrder(ctx context.Context, req *paymentpb.CreateOrderRequest) (*paymentpb.CreateOrderResponse, error) {
 	_, resp, err := s.createOrder.ServeGRPC(ctx, req)
 	if err != nil {
@@ -62,7 +61,6 @@ func encodeCreateOrderResponse(_ context.Context, response interface{}) (interfa
 	}, nil
 }
 
-// VerifyPayment
 func (s *grpcServer) VerifyPayment(ctx context.Context, req *paymentpb.VerifyPaymentRequest) (*paymentpb.VerifyPaymentResponse, error) {
 	_, resp, err := s.verifyPayment.ServeGRPC(ctx, req)
 	if err != nil {
@@ -88,7 +86,6 @@ func encodeVerifyPaymentResponse(_ context.Context, response interface{}) (inter
 	}, nil
 }
 
-// ListPayments
 func (s *grpcServer) ListPayments(ctx context.Context, req *paymentpb.ListPaymentsRequest) (*paymentpb.ListPaymentsResponse, error) {
 	_, resp, err := s.listPayments.ServeGRPC(ctx, req)
 	if err != nil {

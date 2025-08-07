@@ -7,8 +7,6 @@ option go_package = "github.com/anfastk/E-Learning-microservices-gRPC/proto/cour
 service CourseService {
   rpc AdminLogin(AdminLoginRequest) returns (AdminLoginResponse);
   rpc AddCourse(AddCourseRequest) returns (AddCourseResponse);
-  rpc UpdateCourse(UpdateCourseRequest) returns (UpdateCourseResponse);
-  rpc DeleteCourse(DeleteCourseRequest) returns (DeleteCourseResponse);
   rpc ListCourses(ListCoursesRequest) returns (ListCoursesResponse);
 }
 
@@ -31,26 +29,6 @@ message AddCourseResponse {
   bool success = 1;
   string message = 2;
   string courseId = 3;
-}
-
-message UpdateCourseRequest {
-  string courseId = 1;
-  string title = 2;
-  string description = 3;
-}
-
-message UpdateCourseResponse {
-  bool success = 1;
-  string message = 2;
-}
-
-message DeleteCourseRequest {
-  string courseId = 1;
-}
-
-message DeleteCourseResponse {
-  bool success = 1;
-  string message = 2;
 }
 
 message ListCoursesRequest {}

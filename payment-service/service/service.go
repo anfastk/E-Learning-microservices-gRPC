@@ -70,7 +70,6 @@ func (s *paymentService) VerifyPayment(ctx context.Context, paymentID, orderID, 
 	payment.Status = "paid"
 	db.DB.Save(&payment)
 
-	// 🟢 Now call enroll-service gRPC
 	if enrollClient != nil {
 		_, err := enrollClient.EnrollCourse(ctx, &enrollpb.EnrollCourseRequest{
 			UserId:   payment.UserID,

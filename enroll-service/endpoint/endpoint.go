@@ -19,8 +19,6 @@ func MakeEndpoints(s service.EnrollService) Endpoints {
 	}
 }
 
-// EnrollCourse Endpoint
-
 type EnrollCourseRequest struct {
 	UserID   string `json:"user_id"`
 	CourseID string `json:"course_id"`
@@ -39,8 +37,6 @@ func makeEnrollCourseEndpoint(s service.EnrollService) endpoint.Endpoint {
 		return EnrollCourseResponse{Success: success, Message: msg, EnrollmentID: id}, nil
 	}
 }
-
-// ListEnrollments Endpoint
 
 type ListEnrollmentsRequest struct {
 	UserID string `json:"user_id"`

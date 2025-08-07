@@ -9,7 +9,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// JWT Middleware for user authentication
 func UserAuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
@@ -20,14 +19,13 @@ func UserAuthMiddleware() gin.HandlerFunc {
 		}
 
 		tokenStr := strings.TrimPrefix(authHeader, "Bearer ")
-		claims, err := utils.ValidateJWT(tokenStr) // reuse ValidateJWT from user-service utils
+		claims, err := utils.ValidateJWT(tokenStr) 
 		if err != nil {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid or expired token"})
 			c.Abort()
 			return
 		}
 
-		// Save userID in context
 		c.Set("userID", claims.UserID)
 		c.Next()
 	}
@@ -48,7 +46,6 @@ func NewHTTPHandler(ep endpoint.Endpoints) http.Handler {
 			return
 		}
 
-		// Override userID from JWT claims for security
 		if userID, ok := c.Get("userID"); ok {
 			req.UserID = userID.(string)
 		}

@@ -9,7 +9,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// JWT Middleware to protect admin routes
 func AdminAuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
@@ -27,7 +26,6 @@ func AdminAuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		// Save admin ID to context for further use
 		c.Set("adminID", claims.AdminID)
 		c.Next()
 	}
@@ -36,7 +34,6 @@ func AdminAuthMiddleware() gin.HandlerFunc {
 func NewHTTPHandler(ep endpoint.Endpoints) http.Handler {
 	r := gin.Default()
 
-	// Public route for admin login
 	r.POST("/admin/login", func(c *gin.Context) {
 		var req endpoint.AdminLoginRequest
 		if err := c.ShouldBindJSON(&req); err != nil {
@@ -47,7 +44,6 @@ func NewHTTPHandler(ep endpoint.Endpoints) http.Handler {
 		c.JSON(http.StatusOK, resp)
 	})
 
-	// Protected admin routes group
 	admin := r.Group("/admin")
 	admin.Use(AdminAuthMiddleware())
 
@@ -61,23 +57,6 @@ func NewHTTPHandler(ep endpoint.Endpoints) http.Handler {
 		c.JSON(http.StatusOK, resp)
 	})
 
-	admin.PUT("/course", func(c *gin.Context) {
-		var req endpoint.UpdateCourseRequest
-		if err := c.ShouldBindJSON(&req); err != nil {
-			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-			return
-		}
-		resp, _ := ep.UpdateCourseEndpoint(c.Request.Context(), req)
-		c.JSON(http.StatusOK, resp)
-	})
-
-	admin.DELETE("/course/:id", func(c *gin.Context) {
-		req := endpoint.DeleteCourseRequest{CourseId: c.Param("id")}
-		resp, _ := ep.DeleteCourseEndpoint(c.Request.Context(), req)
-		c.JSON(http.StatusOK, resp)
-	})
-
-	// Public route to list courses (no auth)
 	r.GET("/courses", func(c *gin.Context) {
 		resp, _ := ep.ListCoursesEndpoint(c.Request.Context(), endpoint.ListCoursesRequest{})
 		c.JSON(http.StatusOK, resp)

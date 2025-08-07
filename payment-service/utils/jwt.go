@@ -14,7 +14,6 @@ type Claims struct {
 	jwt.RegisteredClaims
 }
 
-// GenerateJWT - only if you want to issue tokens here
 func GenerateJWT(userID string) (string, error) {
 	expirationTime := time.Now().Add(24 * time.Hour)
 
@@ -29,7 +28,6 @@ func GenerateJWT(userID string) (string, error) {
 	return token.SignedString(jwtKey)
 }
 
-// ValidateJWT - for verifying token from frontend
 func ValidateJWT(tokenStr string) (*Claims, error) {
 	claims := &Claims{}
 

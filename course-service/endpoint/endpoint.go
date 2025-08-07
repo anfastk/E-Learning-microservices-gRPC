@@ -10,8 +10,6 @@ import (
 type Endpoints struct {
 	AdminLoginEndpoint  endpoint.Endpoint
 	AddCourseEndpoint   endpoint.Endpoint
-	UpdateCourseEndpoint endpoint.Endpoint
-	DeleteCourseEndpoint endpoint.Endpoint
 	ListCoursesEndpoint  endpoint.Endpoint
 }
 
@@ -19,8 +17,6 @@ func MakeEndpoints(s service.CourseService) Endpoints {
 	return Endpoints{
 		AdminLoginEndpoint:  makeAdminLoginEndpoint(s),
 		AddCourseEndpoint:   makeAddCourseEndpoint(s),
-		UpdateCourseEndpoint: makeUpdateCourseEndpoint(s),
-		DeleteCourseEndpoint: makeDeleteCourseEndpoint(s),
 		ListCoursesEndpoint:  makeListCoursesEndpoint(s),
 	}
 }
@@ -65,47 +61,6 @@ func makeAddCourseEndpoint(s service.CourseService) endpoint.Endpoint {
 		return AddCourseResponse{Success: success, Message: msg, CourseId: id}, nil
 	}
 }
-
-// ===== Update Course =====
-
-type UpdateCourseRequest struct {
-	CourseId    string `json:"course_id"`
-	Title       string `json:"title"`
-	Description string `json:"description"`
-}
-
-type UpdateCourseResponse struct {
-	Success bool   `json:"success"`
-	Message string `json:"message"`
-}
-
-func makeUpdateCourseEndpoint(s service.CourseService) endpoint.Endpoint {
-	return func(ctx context.Context, request interface{}) (interface{}, error) {
-		req := request.(UpdateCourseRequest)
-		success, msg := s.UpdateCourse(ctx, req.CourseId, req.Title, req.Description)
-		return UpdateCourseResponse{Success: success, Message: msg}, nil
-	}
-}
-
-// ===== Delete Course =====
-
-type DeleteCourseRequest struct {
-	CourseId string `json:"course_id"`
-}
-
-type DeleteCourseResponse struct {
-	Success bool   `json:"success"`
-	Message string `json:"message"`
-}
-
-func makeDeleteCourseEndpoint(s service.CourseService) endpoint.Endpoint {
-	return func(ctx context.Context, request interface{}) (interface{}, error) {
-		req := request.(DeleteCourseRequest)
-		success, msg := s.DeleteCourse(ctx, req.CourseId)
-		return DeleteCourseResponse{Success: success, Message: msg}, nil
-	}
-}
-
 // ===== List Courses =====
 
 type ListCoursesRequest struct{}
@@ -128,7 +83,6 @@ func makeListCoursesEndpoint(s service.CourseService) endpoint.Endpoint {
 				Description string `json:"description"`
 			}{}}, nil
 		}
-		// map models.Course to response struct
 		resCourses := make([]struct {
 			ID          string `json:"id"`
 			Title       string `json:"title"`

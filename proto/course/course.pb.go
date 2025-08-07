@@ -237,214 +237,6 @@ func (x *AddCourseResponse) GetCourseId() string {
 	return ""
 }
 
-type UpdateCourseRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	CourseId      string                 `protobuf:"bytes,1,opt,name=courseId,proto3" json:"courseId,omitempty"`
-	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UpdateCourseRequest) Reset() {
-	*x = UpdateCourseRequest{}
-	mi := &file_course_course_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UpdateCourseRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UpdateCourseRequest) ProtoMessage() {}
-
-func (x *UpdateCourseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_course_course_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UpdateCourseRequest.ProtoReflect.Descriptor instead.
-func (*UpdateCourseRequest) Descriptor() ([]byte, []int) {
-	return file_course_course_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *UpdateCourseRequest) GetCourseId() string {
-	if x != nil {
-		return x.CourseId
-	}
-	return ""
-}
-
-func (x *UpdateCourseRequest) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *UpdateCourseRequest) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-type UpdateCourseResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
-	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UpdateCourseResponse) Reset() {
-	*x = UpdateCourseResponse{}
-	mi := &file_course_course_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UpdateCourseResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UpdateCourseResponse) ProtoMessage() {}
-
-func (x *UpdateCourseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_course_course_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UpdateCourseResponse.ProtoReflect.Descriptor instead.
-func (*UpdateCourseResponse) Descriptor() ([]byte, []int) {
-	return file_course_course_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *UpdateCourseResponse) GetSuccess() bool {
-	if x != nil {
-		return x.Success
-	}
-	return false
-}
-
-func (x *UpdateCourseResponse) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
-type DeleteCourseRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	CourseId      string                 `protobuf:"bytes,1,opt,name=courseId,proto3" json:"courseId,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DeleteCourseRequest) Reset() {
-	*x = DeleteCourseRequest{}
-	mi := &file_course_course_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeleteCourseRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeleteCourseRequest) ProtoMessage() {}
-
-func (x *DeleteCourseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_course_course_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeleteCourseRequest.ProtoReflect.Descriptor instead.
-func (*DeleteCourseRequest) Descriptor() ([]byte, []int) {
-	return file_course_course_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *DeleteCourseRequest) GetCourseId() string {
-	if x != nil {
-		return x.CourseId
-	}
-	return ""
-}
-
-type DeleteCourseResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
-	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DeleteCourseResponse) Reset() {
-	*x = DeleteCourseResponse{}
-	mi := &file_course_course_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeleteCourseResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeleteCourseResponse) ProtoMessage() {}
-
-func (x *DeleteCourseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_course_course_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeleteCourseResponse.ProtoReflect.Descriptor instead.
-func (*DeleteCourseResponse) Descriptor() ([]byte, []int) {
-	return file_course_course_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *DeleteCourseResponse) GetSuccess() bool {
-	if x != nil {
-		return x.Success
-	}
-	return false
-}
-
-func (x *DeleteCourseResponse) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
 type ListCoursesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -453,7 +245,7 @@ type ListCoursesRequest struct {
 
 func (x *ListCoursesRequest) Reset() {
 	*x = ListCoursesRequest{}
-	mi := &file_course_course_proto_msgTypes[8]
+	mi := &file_course_course_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -465,7 +257,7 @@ func (x *ListCoursesRequest) String() string {
 func (*ListCoursesRequest) ProtoMessage() {}
 
 func (x *ListCoursesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_course_course_proto_msgTypes[8]
+	mi := &file_course_course_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -478,7 +270,7 @@ func (x *ListCoursesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCoursesRequest.ProtoReflect.Descriptor instead.
 func (*ListCoursesRequest) Descriptor() ([]byte, []int) {
-	return file_course_course_proto_rawDescGZIP(), []int{8}
+	return file_course_course_proto_rawDescGZIP(), []int{4}
 }
 
 type Course struct {
@@ -492,7 +284,7 @@ type Course struct {
 
 func (x *Course) Reset() {
 	*x = Course{}
-	mi := &file_course_course_proto_msgTypes[9]
+	mi := &file_course_course_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -504,7 +296,7 @@ func (x *Course) String() string {
 func (*Course) ProtoMessage() {}
 
 func (x *Course) ProtoReflect() protoreflect.Message {
-	mi := &file_course_course_proto_msgTypes[9]
+	mi := &file_course_course_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -517,7 +309,7 @@ func (x *Course) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Course.ProtoReflect.Descriptor instead.
 func (*Course) Descriptor() ([]byte, []int) {
-	return file_course_course_proto_rawDescGZIP(), []int{9}
+	return file_course_course_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Course) GetId() string {
@@ -550,7 +342,7 @@ type ListCoursesResponse struct {
 
 func (x *ListCoursesResponse) Reset() {
 	*x = ListCoursesResponse{}
-	mi := &file_course_course_proto_msgTypes[10]
+	mi := &file_course_course_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -562,7 +354,7 @@ func (x *ListCoursesResponse) String() string {
 func (*ListCoursesResponse) ProtoMessage() {}
 
 func (x *ListCoursesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_course_course_proto_msgTypes[10]
+	mi := &file_course_course_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -575,7 +367,7 @@ func (x *ListCoursesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCoursesResponse.ProtoReflect.Descriptor instead.
 func (*ListCoursesResponse) Descriptor() ([]byte, []int) {
-	return file_course_course_proto_rawDescGZIP(), []int{10}
+	return file_course_course_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListCoursesResponse) GetCourses() []*Course {
@@ -602,32 +394,18 @@ const file_course_course_proto_rawDesc = "" +
 	"\x11AddCourseResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x1a\n" +
-	"\bcourseId\x18\x03 \x01(\tR\bcourseId\"i\n" +
-	"\x13UpdateCourseRequest\x12\x1a\n" +
-	"\bcourseId\x18\x01 \x01(\tR\bcourseId\x12\x14\n" +
-	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\"J\n" +
-	"\x14UpdateCourseResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"1\n" +
-	"\x13DeleteCourseRequest\x12\x1a\n" +
-	"\bcourseId\x18\x01 \x01(\tR\bcourseId\"J\n" +
-	"\x14DeleteCourseResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\x14\n" +
+	"\bcourseId\x18\x03 \x01(\tR\bcourseId\"\x14\n" +
 	"\x12ListCoursesRequest\"P\n" +
 	"\x06Course\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\"?\n" +
 	"\x13ListCoursesResponse\x12(\n" +
-	"\acourses\x18\x01 \x03(\v2\x0e.course.CourseR\acourses2\xf4\x02\n" +
+	"\acourses\x18\x01 \x03(\v2\x0e.course.CourseR\acourses2\xde\x01\n" +
 	"\rCourseService\x12C\n" +
 	"\n" +
 	"AdminLogin\x12\x19.course.AdminLoginRequest\x1a\x1a.course.AdminLoginResponse\x12@\n" +
-	"\tAddCourse\x12\x18.course.AddCourseRequest\x1a\x19.course.AddCourseResponse\x12I\n" +
-	"\fUpdateCourse\x12\x1b.course.UpdateCourseRequest\x1a\x1c.course.UpdateCourseResponse\x12I\n" +
-	"\fDeleteCourse\x12\x1b.course.DeleteCourseRequest\x1a\x1c.course.DeleteCourseResponse\x12F\n" +
+	"\tAddCourse\x12\x18.course.AddCourseRequest\x1a\x19.course.AddCourseResponse\x12F\n" +
 	"\vListCourses\x12\x1a.course.ListCoursesRequest\x1a\x1b.course.ListCoursesResponseBHZFgithub.com/anfastk/E-Learning-microservices-gRPC/proto/course;coursepbb\x06proto3"
 
 var (
@@ -642,37 +420,29 @@ func file_course_course_proto_rawDescGZIP() []byte {
 	return file_course_course_proto_rawDescData
 }
 
-var file_course_course_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_course_course_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_course_course_proto_goTypes = []any{
-	(*AdminLoginRequest)(nil),    // 0: course.AdminLoginRequest
-	(*AdminLoginResponse)(nil),   // 1: course.AdminLoginResponse
-	(*AddCourseRequest)(nil),     // 2: course.AddCourseRequest
-	(*AddCourseResponse)(nil),    // 3: course.AddCourseResponse
-	(*UpdateCourseRequest)(nil),  // 4: course.UpdateCourseRequest
-	(*UpdateCourseResponse)(nil), // 5: course.UpdateCourseResponse
-	(*DeleteCourseRequest)(nil),  // 6: course.DeleteCourseRequest
-	(*DeleteCourseResponse)(nil), // 7: course.DeleteCourseResponse
-	(*ListCoursesRequest)(nil),   // 8: course.ListCoursesRequest
-	(*Course)(nil),               // 9: course.Course
-	(*ListCoursesResponse)(nil),  // 10: course.ListCoursesResponse
+	(*AdminLoginRequest)(nil),   // 0: course.AdminLoginRequest
+	(*AdminLoginResponse)(nil),  // 1: course.AdminLoginResponse
+	(*AddCourseRequest)(nil),    // 2: course.AddCourseRequest
+	(*AddCourseResponse)(nil),   // 3: course.AddCourseResponse
+	(*ListCoursesRequest)(nil),  // 4: course.ListCoursesRequest
+	(*Course)(nil),              // 5: course.Course
+	(*ListCoursesResponse)(nil), // 6: course.ListCoursesResponse
 }
 var file_course_course_proto_depIdxs = []int32{
-	9,  // 0: course.ListCoursesResponse.courses:type_name -> course.Course
-	0,  // 1: course.CourseService.AdminLogin:input_type -> course.AdminLoginRequest
-	2,  // 2: course.CourseService.AddCourse:input_type -> course.AddCourseRequest
-	4,  // 3: course.CourseService.UpdateCourse:input_type -> course.UpdateCourseRequest
-	6,  // 4: course.CourseService.DeleteCourse:input_type -> course.DeleteCourseRequest
-	8,  // 5: course.CourseService.ListCourses:input_type -> course.ListCoursesRequest
-	1,  // 6: course.CourseService.AdminLogin:output_type -> course.AdminLoginResponse
-	3,  // 7: course.CourseService.AddCourse:output_type -> course.AddCourseResponse
-	5,  // 8: course.CourseService.UpdateCourse:output_type -> course.UpdateCourseResponse
-	7,  // 9: course.CourseService.DeleteCourse:output_type -> course.DeleteCourseResponse
-	10, // 10: course.CourseService.ListCourses:output_type -> course.ListCoursesResponse
-	6,  // [6:11] is the sub-list for method output_type
-	1,  // [1:6] is the sub-list for method input_type
-	1,  // [1:1] is the sub-list for extension type_name
-	1,  // [1:1] is the sub-list for extension extendee
-	0,  // [0:1] is the sub-list for field type_name
+	5, // 0: course.ListCoursesResponse.courses:type_name -> course.Course
+	0, // 1: course.CourseService.AdminLogin:input_type -> course.AdminLoginRequest
+	2, // 2: course.CourseService.AddCourse:input_type -> course.AddCourseRequest
+	4, // 3: course.CourseService.ListCourses:input_type -> course.ListCoursesRequest
+	1, // 4: course.CourseService.AdminLogin:output_type -> course.AdminLoginResponse
+	3, // 5: course.CourseService.AddCourse:output_type -> course.AddCourseResponse
+	6, // 6: course.CourseService.ListCourses:output_type -> course.ListCoursesResponse
+	4, // [4:7] is the sub-list for method output_type
+	1, // [1:4] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_course_course_proto_init() }
@@ -686,7 +456,7 @@ func file_course_course_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_course_course_proto_rawDesc), len(file_course_course_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

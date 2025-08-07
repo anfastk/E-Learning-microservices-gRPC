@@ -19,7 +19,10 @@ func main() {
 
 	db.Init()
 
+	service.InitEnrollClient() 
+
 	svc := service.NewPaymentService()
+
 	ep := endpoint.MakeEndpoints(svc)
 
 	go func() {

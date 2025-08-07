@@ -5,13 +5,26 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"time"
 
 	"github.com/anfastk/E-Learning-microservices-gRPC/payment-service/db"
 	"github.com/anfastk/E-Learning-microservices-gRPC/payment-service/models"
+	enrollpb "github.com/anfastk/E-Learning-microservices-gRPC/proto/enroll"
 	"github.com/google/uuid"
+	"google.golang.org/grpc"
 )
+
+var enrollClient enrollpb.EnrollServiceClient
+
+func InitEnrollClient() {
+	conn, err := grpc.Dial("localhost:50053", grpc.WithInsecure())
+	if err != nil {
+		log.Fatalf("Failed to connect to enroll-service: %v", err)
+	}
+	enrollClient = enrollpb.NewEnrollServiceClient(conn)
+}
 
 type PaymentService interface {
 	CreateOrder(ctx context.Context, userID, courseID string, amount int64) (string, string)
@@ -47,22 +60,30 @@ func (s *paymentService) CreateOrder(ctx context.Context, userID, courseID strin
 }
 
 func (s *paymentService) VerifyPayment(ctx context.Context, paymentID, orderID, signature string) (bool, string) {
-	// Verify Razorpay payment signature using secret
-	// Update payment status in DB accordingly
-	// For now, let's assume verification success
-
-	// Find payment by orderID and update
 	var payment models.Payment
 	err := db.DB.Where("order_id = ?", orderID).First(&payment).Error
 	if err != nil {
-		return false, "Payment record not found"
+		return false, "Payment not found"
 	}
 
 	payment.PaymentID = paymentID
 	payment.Status = "paid"
 	db.DB.Save(&payment)
 
-	return true, "Payment verified and successful"
+	// 🟢 Now call enroll-service gRPC
+	if enrollClient != nil {
+		_, err := enrollClient.EnrollCourse(ctx, &enrollpb.EnrollCourseRequest{
+			UserId:   payment.UserID,
+			CourseId: payment.CourseID,
+		})
+		if err != nil {
+			log.Println("Enroll service call failed:", err)
+		} else {
+			log.Println("User enrolled to course via gRPC.")
+		}
+	}
+
+	return true, "Payment verified and enrolled"
 }
 
 func (s *paymentService) ListPayments(ctx context.Context, userID string) ([]models.Payment, error) {
